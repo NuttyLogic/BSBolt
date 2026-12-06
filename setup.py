@@ -4,8 +4,8 @@ import platform
 import subprocess
 import sys
 
-if sys.version_info < (3, 6):
-    print('Python must be >= 3.6.0')
+if sys.version_info < (3, 8):
+    print('Python must be >= 3.8.0')
     raise OSError
 
 try:
@@ -62,7 +62,10 @@ def make_external_dependencies():
 
 
 try:
-    from wheel.bdist_wheel import bdist_wheel as _bdist_wheel
+    try:
+        from setuptools.command.bdist_wheel import bdist_wheel as _bdist_wheel
+    except ImportError:
+        from wheel.bdist_wheel import bdist_wheel as _bdist_wheel
 
 
     class bdist_wheel(_bdist_wheel):
@@ -89,6 +92,7 @@ class BuildCmd(build_py):
                            ('bsbolt.CallMethylation', 'bsbolt/CallMethylation', 'build/lib/bsbolt/CallMethylation', []),
                            ('bsbolt.External', 'bsbolt/External', 'build/lib/bsbolt/External',
                             ['WGSIM/wgsim', 'BWA/bwa', 'HTSLIB/stream_bam']),
+                           ('bsbolt.GenotypeMatrix', 'bsbolt/GenotypeMatrix', 'build/lib/bsbolt/GenotypeMatrix', []),
                            ('bsbolt.Impute', 'bsbolt/Impute', 'build/lib/bsbolt/Impute', []),
                            ('bsbolt.Impute.Imputation', 'bsbolt/Impute/Imputation',
                             'build/lib/bsbolt/Impute/Imputation', []),
@@ -106,7 +110,7 @@ class BuildCmd(build_py):
 
 
 setup(name='bsbolt',
-      version='1.6.0',
+      version='1.6.1',
       description='Bisulfite Sequencing Processing Platform',
       long_description=long_description,
       long_description_content_type="text/markdown",
@@ -118,6 +122,7 @@ setup(name='bsbolt',
       packages=['bsbolt',
                 'bsbolt.Align',
                 'bsbolt.CallMethylation',
+                'bsbolt.GenotypeMatrix',
                 'bsbolt.Impute',
                 'bsbolt.Impute.Imputation',
                 'bsbolt.Impute.Impute_Utils',
@@ -127,15 +132,19 @@ setup(name='bsbolt',
                 'bsbolt.Simulate',
                 'bsbolt.Utils',
                 'bsbolt.Variant'],
-      classifiers=['Programming Language :: Python :: 3.6',
-                   'Programming Language :: Python :: 3.7',
-                   'Programming Language :: Python :: 3.8'],
+      classifiers=['Programming Language :: Python :: 3',
+                   'Programming Language :: Python :: 3.8',
+                   'Programming Language :: Python :: 3.9',
+                   'Programming Language :: Python :: 3.10',
+                   'Programming Language :: Python :: 3.11',
+                   'Programming Language :: Python :: 3.12',
+                   'Programming Language :: Python :: 3.13',
+                   'Programming Language :: Python :: 3.14'],
       platforms=["Linux", "Mac OS-X", "Unix"],
-      requires=['pysam', 'numpy', 'tqdm'],
       install_requires=['pysam>=0.15.3', 'numpy>=1.16.3', 'tqdm>=4.31.1', 'setuptools>=46.0.0'],
       entry_points={'console_scripts': ['bsbolt = bsbolt.__main__:launch_bsb',
                                         'BSBolt = bsbolt.__main__:launch_bsb']},
-      python_requires='>=3.6',
+      python_requires='>=3.8',
       test_suite='tests',
       include_package_data=True,
       cmdclass={'develop': DevelopCmd,
