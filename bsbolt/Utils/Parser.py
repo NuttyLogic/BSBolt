@@ -4,7 +4,7 @@ from bsbolt.Utils.ParserHelpMessages import aggregate_help, alignment_help, impu
 from bsbolt.Utils.ParserHelpMessages import index_help, meth_help, sim_help, variant_help, genotypeMatrix_help
 
 
-parser = argparse.ArgumentParser(description='BiSulfite Bolt v1.6.0',
+parser = argparse.ArgumentParser(description='BiSulfite Bolt v1.6.1',
                                  usage='bsbolt Module {Module Arguments}')
 
 subparsers = parser.add_subparsers(description='Please invoke bsbolt module for help,'

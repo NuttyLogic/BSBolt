@@ -18,6 +18,10 @@ BSBolt is released under the MIT license.
 doi:10.1101/2020.10.06.328559](https://academic.oup.com/gigascience/article/10/5/giab033/6272610)
 
 ## Release Notes
+- v1.6.1
+    - Python 3.8 - 3.14 support
+    - Fixed CGmap / methylation reference import for read simulation
+    - GenotypeMatrix included in package
 - v1.6.0 
     - MethyDackel compatibility 
     - Option to output alignment to stdout
@@ -113,7 +117,7 @@ python3 -m bsbolt
 ```shell
 usage: bsbolt Module {Module Arguments}
 
-BiSulfite Bolt v1.6.0
+BiSulfite Bolt v1.6.1
 
 options:
   -h, --help            show this help message and exit

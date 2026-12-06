@@ -1,5 +1,5 @@
-from distutils.version import LooseVersion
 import os
+import re
 import sys
 import pysam
 
@@ -64,13 +64,24 @@ def import_package_check(package_name):
         return package.__version__
 
 
+def version_tuple(version: str) -> tuple:
+    """Convert a version string to a tuple of its leading integer components, 1.16.0rc1 -> (1, 16, 0)"""
+    components = []
+    for component in str(version).split('.'):
+        match = re.match(r'\d+', component)
+        if not match:
+            break
+        components.append(int(match.group()))
+    return tuple(components)
+
+
 def check_package_version():
     """Check third party packages to make sure version is greater than requirement"""
     packages = dict(pysam='0.9.1', tqdm='4.31.1', numpy='1.16.0')
     all_packages = True
     for package, required_version in packages.items():
         installed_version = import_package_check(package)
-        if LooseVersion(installed_version) < LooseVersion(required_version):
+        if version_tuple(installed_version) < version_tuple(required_version):
             print(f'{package} {installed_version} < {package} {required_version}, please update {package}')
             print(f'pip3 install {package} --upgrade')
             all_packages = False
@@ -78,8 +89,8 @@ def check_package_version():
 
 
 def check_python_version():
-    if sys.version_info < (3, 6):
-        print('Python must be >= 3.6.0')
+    if sys.version_info < (3, 8):
+        print('Python must be >= 3.8.0')
         raise OSError
 
 

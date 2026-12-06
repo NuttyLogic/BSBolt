@@ -1,5 +1,5 @@
 {% set name = "bsbolt" %}
-{% set version = "1.6.0" %}
+{% set version = "1.6.1" %}
 
 package:
   name: bsbolt
@@ -52,6 +52,7 @@ test:
     - bsbolt
     - bsbolt.Align
     - bsbolt.CallMethylation
+    - bsbolt.GenotypeMatrix
     - bsbolt.Impute
     - bsbolt.Impute.Imputation
     - bsbolt.Impute.Impute_Utils
